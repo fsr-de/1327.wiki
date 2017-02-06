@@ -90,7 +90,7 @@ You can also check that it works by issuing:
 
 ## Troubleshooting
 
-If your services do not start and show you an error like `Permission Denied` you should check that the user/group _nobody/nogroup_ has read/write permissions in `/dev/shm`. If there are files named like r'.*-[chan|group]' or r'sem\..*-[chan|group]-sem' and they do not belong to the user/group _nobody/nogroup_ you should delete them and restart the service.
+If your services do not start and show you an error like `Permission Denied` you should check that the user/group _nobody/nogroup_ has read/write permissions in `/dev/shm`. If there are files named like r'.\*-[chan|group]' or r'sem\\..\*-[chan|group]-sem' and they do not belong to the user/group _nobody/nogroup_ you should delete them and restart the service.
 
 ## Configuring Nginx
 
