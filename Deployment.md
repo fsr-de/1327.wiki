@@ -87,3 +87,25 @@ You can also check that it works by issuing:
 
 * systemd: `systemctl status supervisor`
 * init.d: `service supervisor status`
+
+## Troubleshooting
+
+If your services do not start and show you an error like `Permission Denied` you should check that the user/group _nobody/nogroup_ has read/write permissions in `/dev/shm`. If there are files named like r'.*-[chan|group]' or r'sem\..*-[chan|group]-sem' and they do not belong to the user/group _nobody/nogroup_ you should delete them and restart the service.
+
+## Configuring Nginx
+
+The last step is to configure your Nginx so that it knows how to talk to _Daphne_.
+In order to do this you should add the following to your Nginx config, where you configured your Django application:
+
+    upstream websocket_server_1327 {
+    	server unix:/tmp/daphne.sock fail_timeout=0;
+    } 
+
+    location /ws {
+	    proxy_http_version 1.1;
+	    proxy_set_header Upgrade $http_upgrade;
+	    proxy_set_header Connection "upgrade";
+		proxy_pass http://websocket_server_1327;
+    }
+
+After you've done this you should be good to go. For testing the integration you may create a new document, add some text, click on the share button that will appear and open the preview page. After you've edited some more text you should see that the preview is updating itself. If that works you are done =)
