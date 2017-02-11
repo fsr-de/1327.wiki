@@ -38,6 +38,8 @@ After you did this you should add the following line to your `localsettings.py`:
 	},
     }
 
+The prefix is necessary for making sure that each instance (Websocket Server and Websocket worker) knows where to put their information.
+
 ## Services that should be started
 
 In order to successfully run 1327 with Websocket communication enabled you need to run the following services:
