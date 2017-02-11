@@ -22,7 +22,7 @@ In order to serve static files you need to make sure that you copy all your stat
 
 # Setting up the Websockets
 
-1327 uses Websockets for showing live updates of Documents that are currently edited. As Django in combination with a Webserver is not capable of handling Websockets you will need some more services on your Server that handle the websocket communication.
+1327 uses Websockets for showing live updates of Documents that are currently edited. As Django in combination with a Webserver is not capable of handling Websockets you will need some additonal services on your Server that handle the websocket communication.
 
 Before you begin you should install the necessary libraries by issuing the following command: `pip install -r requirements-deploy.txt` from the root folder of the project.
 
@@ -33,10 +33,10 @@ After you did this you should add the following line to your `localsettings.py`:
 		"BACKEND": "asgi_ipc.IPCChannelLayer",
 		"ROUTING": "_1327.routing.channel_routing",
 		"CONFIG": {
-			"prefix": "<your very own choice>",
+			"prefix": "<your very own choice>",  # e.g. 1327 
 		},
 	},
-}
+    }
 
 ## Services that should be started
 
@@ -51,7 +51,7 @@ You should start these services using a **Process Control System** like _Supervi
 
 ### Configuring Supervisor
 
-After you've installed Supervisor you should add the following files *you can choose the filename the way you like` to the folder `/etc/supervsor/conf.d/`:
+After you've installed Supervisor you should add the following files **you can choose the filename the way you like** to the folder `/etc/supervsor/conf.d/`:
 
 ### `daphne.conf`
     
@@ -90,7 +90,7 @@ You can also check that it works by issuing:
 
 ## Troubleshooting
 
-If your services do not start and show you an error like `Permission Denied` you should check that the user/group _nobody/nogroup_ has read/write permissions in `/dev/shm`. If there are files named like r'.\*-[chan|group]' or r'sem\\..\*-[chan|group]-sem' and they do not belong to the user/group _nobody/nogroup_ you should delete them and restart the service.
+If your services do not start and show you an error like `Permission Denied` you should check that the user/group _nobody/nogroup_ has read/write permissions in `/dev/shm`. If there are files named like `r'.\*-[chan|group]'` or `r'sem\\..\*-[chan|group]-sem'` and they do not belong to the user/group _nobody/nogroup_ you should delete them and restart the service.
 
 ## Configuring Nginx
 
