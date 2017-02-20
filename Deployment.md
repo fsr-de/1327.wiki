@@ -94,6 +94,8 @@ You can also check that it works by issuing:
 
 If your services do not start and show you an error like `Permission Denied` you should check that the user/group _nobody/nogroup_ has read/write permissions in `/dev/shm`. If there are files named like `r'.\*-[chan|group]'` or `r'sem\\..\*-[chan|group]-sem'` and they do not belong to the user/group _nobody/nogroup_ you should delete them and restart the service.
 
+You should make sure that **u-wsgi/gunicorn**, **daphne**, and the **workers** run using the same username. Otherwise you will encounter permissions problems.
+
 ## Configuring Nginx
 
 The last step is to configure your Nginx so that it knows how to talk to _Daphne_.
